@@ -41,5 +41,11 @@
   },
   "devDependencies": {
     "nodemon": "^3.0.2"
+  },
+  "overrides": {
+    "sqlite3": {
+      "tar": "^8.0.2",
+      "node-gyp": "^13.2.0"
+    }
   }
 }

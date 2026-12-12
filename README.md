@@ -599,3 +599,13 @@ Desde cero significa OTRO UUID/directorio, nunca reset destructivo de la base pr
 Cuentas/secretos aleatorios solo en archivo privado externo; SMTP bloqueado, correo
 de compra failed y recuperación opcional local apagada por defecto. No es tienda real.
 Activos SVG locales originales CC0-1.0; revisión visual pendiente, no demo pública.
+
+## Integración continua
+
+`.github/workflows/ci.yml` se ejecuta en cada PR y en cada push a `main`, y no publica nada:
+
+- Pruebas con Node 22 y 26: `npm ci` en la raíz, `server` y `client`; sqlite3 con operaciones reales sobre una base temporal; las pruebas del servidor; el build del cliente; y `npm audit --audit-level=high`, que falla con avisos high o critical.
+- Compilación de sqlite3 desde el código fuente, con el node-gyp y el tar del lockfile, para comprobar que no se depende solo del binario precompilado.
+- gitleaks sobre todo el historial y revisión de dependencias de cada PR.
+
+`server/package.json` fija `tar` ^8.0.2 y `node-gyp` ^13.2.0 dentro de sqlite3 mediante `overrides`, porque sqlite3 6.0.1, su última versión, todavía declara tar 7. Los permisos son de solo lectura y las acciones están fijadas por SHA.
